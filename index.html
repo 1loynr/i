@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYLEEN — Laila</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --cool-bg-top: #f8eff4;
+      --cool-bg-mid: #f1e1eb;
+      --cool-bg-bot: #e6d4e2;
+      --card-surface: rgba(255, 250, 253, 0.88);
+      --petal-soft: #d98fb3;
+      --petal-cool: #b8749c;
+      --plum-ink: #3a1f33;
+      --muted-ink: #6e4763;
+      --btn-surface: #f9eef4;
+      --btn-hover: #f3e1ec;
+      --border-soft: rgba(184, 116, 156, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--plum-ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+      background-color: var(--cool-bg-top);
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(217, 143, 179, 0.34), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(196, 167, 214, 0.32), transparent 38%),
+        radial-gradient(circle at 82% 84%, rgba(217, 143, 179, 0.30), transparent 40%),
+        radial-gradient(circle at 16% 86%, rgba(184, 156, 204, 0.28), transparent 38%),
+        linear-gradient(160deg, var(--cool-bg-top) 0%, var(--cool-bg-mid) 52%, var(--cool-bg-bot) 100%);
+    }
+
+    /* Cool botanical rose layer across the page background */
+    .roses-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .rose-item {
+      position: absolute;
+      opacity: 0.56;
+    }
+
+    .rose-1 { top: -18px; left: -16px; width: 155px; transform: rotate(-14deg); }
+    .rose-2 { top: 6%; right: -22px; width: 145px; transform: rotate(22deg); }
+    .rose-3 { bottom: 4%; left: -18px; width: 150px; transform: rotate(18deg); }
+    .rose-4 { bottom: -16px; right: -14px; width: 165px; transform: rotate(-20deg); }
+    .rose-5 { top: 44%; left: 4%; width: 92px; opacity: 0.38; transform: rotate(-8deg); }
+    .rose-6 { top: 32%; right: 5%; width: 96px; opacity: 0.38; transform: rotate(12deg); }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+      padding: 30px 22px 26px;
+      border-radius: 26px;
+      background: var(--card-surface);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 18px 40px rgba(88, 46, 76, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-header {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(184, 116, 156, 0.2);
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: var(--petal-cool);
+      margin-bottom: 6px;
+    }
+
+    .brand-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 2.05rem;
+      font-weight: 800;
+      letter-spacing: 5.5px;
+      line-height: 1.1;
+      color: var(--plum-ink);
+      text-indent: 5.5px;
+    }
+
+    .brand-underline {
+      width: 84px;
+      height: 2px;
+      margin: 8px auto 0;
+      background: linear-gradient(90deg, transparent, var(--petal-soft), var(--petal-cool), transparent);
+      border-radius: 999px;
+    }
+
+    .avatar-wrapper {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #f3c4da, #b9779e, #d7b8de);
+      box-shadow: 0 10px 22px rgba(92, 48, 79, 0.16);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--plum-ink);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted-ink);
+      margin-bottom: 24px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--btn-surface);
+      color: var(--plum-ink);
+      text-decoration: none;
+      padding: 15px 18px;
+      border-radius: 15px;
+      border: 1px solid var(--border-soft);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .link-card:hover {
+      background: var(--btn-hover);
+      border-color: var(--petal-cool);
+      transform: translateY(-2px);
+    }
+
+    .link-content {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .link-card i.icon {
+      font-size: 1.3rem;
+      width: 26px;
+      text-align: center;
+    }
+
+    .phone-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted-ink);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .whatsapp i.icon { color: #2ea85c; }
+    .phone i.icon    { color: #9d567f; }
+    .vcard i.icon    { color: #b0688e; }
+
+    .arrow {
+      color: var(--muted-ink);
+      font-size: 0.85rem;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .link-card:hover .arrow {
+      transform: translateX(4px);
+      color: var(--plum-ink);
+    }
+
+    .badge-pill {
+      font-size: 0.75rem;
+      color: var(--plum-ink);
+      background: rgba(217, 143, 179, 0.26);
+      border: 1px solid rgba(184, 116, 156, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cool Pink Roses Background -->
+  <div class="roses-layer" aria-hidden="true">
+    <svg class="rose-item rose-1" viewBox="0 0 160 160" fill="none">
+      <path d="M22 115C14 82 35 45 72 34C104 25 134 45 138 76" stroke="#8fa88c" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="42" cy="112" rx="18" ry="9" transform="rotate(-28 42 112)" fill="#9eb89b"/>
+      <ellipse cx="118" cy="48" rx="17" ry="8.5" transform="rotate(24 118 48)" fill="#9eb89b"/>
+      <circle cx="82" cy="78" r="34" fill="#eab3cc"/>
+      <path d="M82 48C65 48 53 61 53 77C53 93 66 105 83 105C98 105 109 94 109 80" stroke="#c77ca3" stroke-width="2.5" fill="#f3c6da"/>
+      <path d="M82 58C71 58 63 67 63 78C63 88 71 96 82 96C91 96 99 89 99 80" stroke="#b56790" stroke-width="2.2" fill="#e69ec0"/>
+      <path d="M81 67C75 67 71 72 71 78C71 84 76 88 82 88C87 88 91 84 91 79" stroke="#9e527a" stroke-width="2" fill="#d682ab"/>
+    </svg>
+
+    <svg class="rose-item rose-2" viewBox="0 0 160 160" fill="none">
+      <path d="M132 32C118 66 88 94 52 102" stroke="#93ab90" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="64" cy="96" rx="17" ry="8.5" transform="rotate(-18 64 96)" fill="#a2bc9f"/>
+      <circle cx="96" cy="64" r="32" fill="#e8b2cb"/>
+      <path d="M96 36C80 36 69 48 69 63C69 78 81 90 97 90C111 90 121 79 121 66" stroke="#c3789f" stroke-width="2.4" fill="#f2c4d9"/>
+      <path d="M96 46C86 46 78 54 78 64C78 73 86 81 96 81C105 81 112 74 112 65" stroke="#ae6089" stroke-width="2" fill="#e399bc"/>
+      <path d="M95 54C90 54 86 58 86 64C86 69 90 73 96 73C100 73 104 69 104 65" stroke="#994e75" stroke-width="1.8" fill="#d37ea7"/>
+    </svg>
+
+    <svg class="rose-item rose-3" viewBox="0 0 160 160" fill="none">
+      <path d="M28 128C46 98 78 74 114 68" stroke="#93ab90" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="98" cy="72" rx="16" ry="8" transform="rotate(14 98 72)" fill="#a2bc9f"/>
+      <circle cx="64" cy="98" r="32" fill="#eab3cc"/>
+      <path d="M64 70C48 70 37 82 37 97C37 112 49 124 65 124C79 124 89 113 89 100" stroke="#c3789f" stroke-width="2.4" fill="#f2c4d9"/>
+      <path d="M64 80C54 80 46 88 46 98C46 107 54 115 64 115C73 115 80 108 80 99" stroke="#ae6089" stroke-width="2" fill="#e399bc"/>
+      <path d="M63 88C58 88 54 92 54 98C54 103 58 107 64 107C68 107 72 103 72 99" stroke="#994e75" stroke-width="1.8" fill="#d37ea7"/>
+    </svg>
+
+    <svg class="rose-item rose-4" viewBox="0 0 160 160" fill="none">
+      <path d="M138 45C146 78 125 115 88 126C56 135 26 115 22 84" stroke="#8fa88c" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="118" cy="48" rx="18" ry="9" transform="rotate(28 118 48)" fill="#9eb89b"/>
+      <ellipse cx="42" cy="112" rx="17" ry="8.5" transform="rotate(-24 42 112)" fill="#9eb89b"/>
+      <circle cx="78" cy="82" r="34" fill="#eab3cc"/>
+      <path d="M78 52C61 52 49 65 49 81C49 97 62 109 79 109C94 109 105 98 105 84" stroke="#c77ca3" stroke-width="2.5" fill="#f3c6da"/>
+      <path d="M78 62C67 62 59 71 59 82C59 92 67 100 78 100C87 100 95 93 95 84" stroke="#b56790" stroke-width="2.2" fill="#e69ec0"/>
+      <path d="M77 71C71 71 67 76 67 82C67 88 72 92 78 92C83 92 87 88 87 83" stroke="#9e527a" stroke-width="2" fill="#d682ab"/>
+    </svg>
+
+    <svg class="rose-item rose-5" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="28" fill="#e9b4cd"/>
+      <path d="M60 36C46 36 37 46 37 59C37 72 47 82 61 82C73 82 82 73 82 61" stroke="#c2779e" stroke-width="2.2" fill="#f2c5da"/>
+      <path d="M60 45C51 45 45 52 45 60C45 68 51 74 60 74C67 74 73 68 73 61" stroke="#a65880" stroke-width="1.8" fill="#e197ba"/>
+    </svg>
+
+    <svg class="rose-item rose-6" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="28" fill="#e9b4cd"/>
+      <path d="M60 36C46 36 37 46 37 59C37 72 47 82 61 82C73 82 82 73 82 61" stroke="#c2779e" stroke-width="2.2" fill="#f2c5da"/>
+      <path d="M60 45C51 45 45 52 45 60C45 68 51 74 60 74C67 74 73 68 73 61" stroke="#a65880" stroke-width="1.8" fill="#e197ba"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="brand-header">
+      <div class="brand-eyebrow">Official Brand</div>
+      <div class="brand-logo">AYLEEN</div>
+      <div class="brand-underline"></div>
+    </div>
+
+    <div class="avatar-wrapper">
+      <img src="./20261202_224423.jpg" alt="AYLEEN - Laila" class="avatar" />
+    </div>
+
+    <h1>Laila</h1>
+    <p class="subtitle">Cosmetics, Perfumes &amp; Women's Pyjamas</p>
+
+    <div class="links">
+      <a href="https://wa.me/212666024616" target="_blank" rel="noopener noreferrer" class="link-card whatsapp">
+        <div class="link-content">
+          <i class="fab fa-whatsapp icon"></i>
+          <span>Chat on WhatsApp</span>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+
+      <a href="tel:0666024616" class="link-card phone" title="Tap to call">
+        <div class="link-content">
+          <i class="fas fa-phone icon"></i>
+          <div>
+            <span>Phone Number</span>
+            <span class="phone-sub">0666024616</span>
+          </div>
+        </div>
+        <span class="badge-pill">Call</span>
+      </a>
+
+      <a href="./laila.vcf" download="laila.vcf" class="link-card vcard">
+        <div class="link-content">
+          <i class="fas fa-address-card icon"></i>
+          <div>
+            <span>Save Contact</span>
+            <span class="phone-sub">Name, photo &amp; phone number</span>
+          </div>
+        </div>
+        <span class="badge-pill">VCF Card</span>
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>
